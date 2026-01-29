@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Lisa Luong - JS Review</title>
+    </head>
+    <body>
+        <p>open console</p>
+
+    <script>
+        // Task 1
+        // Generate an array consisting of 20 random numbers between 0 and 100
+            const randNum = Array.from({length: 20}, () => Math.floor(Math.random() * 101));
+            console.log("Random Number Array: ", randNum);
+
+        // Task 2
+        // Write a JavaScript function to find the maximum element in the generated array
+        // Utilize concepts like loops (for), conditionals (if), and functions
+        function findMaxNum(array) {
+            let max = array[0];
+            for(let i = 1; i < array.length; i++) {
+                if(array[i] > max) {
+                    max = array[i];
+                }
+            }
+            return max;
+        }
+        const max = findMaxNum(randNum);
+        console.log("Max Number: ", max);
+
+        // Task 3
+        // Implement a function that identifies the position (index) of the minimum element in the array
+        function findMinIndex(array) {
+            let min = 0;
+            for(let i = 1; i < array.length; i++) {
+                if(array[i] < array[min]) {
+                    min = i;
+                }
+            }
+            return min;
+        }
+        const min = findMinIndex(randNum);
+        console.log("Min Index: ", min);
+
+        // Task 4
+        // Use the sort() method to arrange the elements of the array in descending order
+        randNum.sort((a, b) => b-a);
+        console.log("Sorted Array: ", randNum);
+
+        // Task 5
+        // Create an object with key-value pairs representing student names and their grades
+        // Write a function that computes the average of all grades
+        const studentGrades = {
+            "Billy": 100,
+            "Bob": 90,
+            "Joe": 80
+        };
+
+        function findAvg(students) {
+            const grades = Object.values(students);
+            let sum = 0;
+            for(let i = 0; i < grades.length; i++) {
+                sum += grades[i];
+            }
+            return sum / grades.length;
+        }
+            const avgGrade = findAvg(studentGrades);
+            console.log("Student's grades are:", studentGrades);
+            console.log("The average grade is:", avgGrade);
+    </script>
+    </body>
+</html>
